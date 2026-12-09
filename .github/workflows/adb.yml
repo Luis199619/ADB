@@ -1,0 +1,15 @@
+name: Descargar ADB
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  adb:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -L -o pt.zip https://dl.google.com/android/repository/platform-tools-latest-windows.zip
+          unzip pt.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platform-tools
+          path: platform-tools
